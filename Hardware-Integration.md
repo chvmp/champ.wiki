@@ -5,7 +5,7 @@ Here are a few open source quadrupedal robot projects you can use to configure C
 - [Open Quadruped](https://github.com/adham-elarabawy/OpenQuadruped)
 - [openDogV2](https://github.com/XRobots/openDogV2)
 
-## Generate Configuration Package
+## 1. Generate Configuration Package
 
 First, generate a configuration package using [champ_setup_assistant](https://github.com/chvmp/champ_setup_assistant). Follow the instructions in the README file to configure your own robot. The generated package contains:
 
@@ -15,9 +15,9 @@ First, generate a configuration package using [champ_setup_assistant](https://gi
 - Hardware Drivers.
 - Navigation parameters (move_base, amcl and gmapping).
 
-## Actuator Controller
+## 2. Actuator Controller
 
-### Hardware Interface
+### 2.1 Hardware Interface
 In order to convert CHAMP's output (12 DOF actuator joint angles) to physical movements, you'll need to create a hardware interface for your actuators that is able to do the following:
 
  - Subscribe to [trajectory_msgs/JointTrajectory](http://docs.ros.org/melodic/api/trajectory_msgs/html/msg/JointTrajectory.html) . This ROS message contains the joint angles (12DOF) that the actuators can use to move the robot.
@@ -30,7 +30,7 @@ One way to do this is to use [ros_control](http://wiki.ros.org/ros_control) infr
 
 A simpler approach, is to write a ROS node that contains a publisher and subscriber to the the topics mentioned above and directly call the hardware API to rotate and read the actuator angles.
 
-### Configuring the controller
+### 2.2 Configuring the controller
 
 Once you have a hardware interface, you can now include its launch file in your configuration package's bringup.launch:
 
@@ -48,18 +48,18 @@ Now you can launch CHAMP and your hardware driver by running:
 
 You can permanently enable 'hardware_connected' arg by setting it to 'true' inside the [bringup.launch](https://github.com/chvmp/robots/blob/master/configs/open_quadruped_config/launch/bringup.launch#L16) file.
 
-## Mounting the actuators
+## 3. Mounting the actuators
 
 All actuators when in zero position should stretch the robot's legs towards the ground. From the frontal or sagittal view, all legs should be perpendicular to the ground.
 
 ![champ](https://raw.githubusercontent.com/chvmp/champ/master/docs/images/legs_stretched.gif)
 
 
-## Inertial Measurement Unit Sensor (IMU)
+## 4. Inertial Measurement Unit Sensor (IMU)
 
 If you want to run the robot autonomously, you need to have an IMU installed for odometry data. You can use any IMU as long as the data is wrapped in [sensor_msgs/Imu](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Imu.html) and published in 'imu/data' topic.
 
-## Light Detection and Ranging Sensor (LIDAR)
+## 5. Light Detection and Ranging Sensor (LIDAR)
 
 You can use the following pre-configured LIDARs in your application:
 
@@ -82,7 +82,7 @@ change sim to any of the following:
 
 In the same bringup.launch file, you can define the sensor's [transform](https://github.com/chvmp/robots/blob/master/configs/open_quadruped_config/launch/bringup.launch#L39) using static_transform_publisher node.
 
-## Foot Sensors
+## 6. Foot Sensors
 
 Foot sensors are not required for CHAMP's stock quadruped controller to work. If you're adding foot sensors for your application, the data must be wrapped in [champ_msgs/Contacts](https://github.com/chvmp/champ/blob/master/champ_msgs/msg/Contacts.msg) and published in 'foot_contacts' topic. 
 
@@ -94,7 +94,7 @@ The 'publish_foot_contacts' arg must also be set to false to disable the open-lo
 set ['publish_foot_contacts'](https://github.com/chvmp/robots/blob/master/configs/open_quadruped_config/launch/bringup.launch#L12) arg value to 'false'.
 
 
-## Joints GUI
+## 7. Joints GUI
 
 You can use the joints GUI if you want to control your actuators directly. This will be useful in calibrating and debugging your actuators.
 
