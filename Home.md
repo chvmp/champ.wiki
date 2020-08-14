@@ -1,1 +1,1 @@
-[Hardware Integration](https://github.com/chvmp/champ/wiki/Hardware-Integration-Notes)
+[Hardware Integration]https://github.com/chvmp/champ/wiki/Hardware-Integration)
