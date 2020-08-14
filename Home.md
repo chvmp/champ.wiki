@@ -1,1 +1,1 @@
-Welcome to the champ wiki!
+[Hardware Integration](https://github.com/chvmp/champ/wiki/Hardware-Integration-Notes)
