@@ -50,9 +50,9 @@ You can permanently enable 'hardware_connected' arg by setting it to 'true' insi
 
 ## 3. Mounting the actuators
 
-All actuators when in zero position should stretch the robot's legs towards the ground. From the frontal or sagittal view, all legs should be perpendicular to the ground.
+All actuators when in zero position should stretch the robot's legs towards the ground. From the frontal and sagittal view, all legs should be perpendicular to the ground.
 
-![champ](https://raw.githubusercontent.com/chvmp/champ/master/docs/images/leg_stretched.gif)
+![champ](https://raw.githubusercontent.com/chvmp/champ/master/docs/images/leg_stretched.png)
 
 
 ## 4. Inertial Measurement Unit Sensor (IMU)
