@@ -84,7 +84,7 @@ In the same bringup.launch file, you can define the sensor's [transform](https:/
 
 ## 6. Foot Sensors
 
-Foot sensors are not required for CHAMP's stock quadruped controller to work. If you're adding foot sensors for your application, the data must be wrapped in [champ_msgs/Contacts](https://github.com/chvmp/champ/blob/master/champ_msgs/msg/Contacts.msg) and published in 'foot_contacts' topic. 
+Foot sensors are not required for CHAMP's stock quadruped controller to work. If you're adding foot sensors for your application, the data must be wrapped in [champ_msgs/ContactsStamped](https://github.com/chvmp/champ/blob/master/champ_msgs/msg/ContactsStamped.msg) and published in 'foot_contacts' topic. 
 
 The 'publish_foot_contacts' arg must also be set to false to disable the open-loop implementation in the controller:
 
